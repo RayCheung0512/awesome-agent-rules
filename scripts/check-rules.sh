@@ -402,9 +402,14 @@ if ( cd "$ROOT/evaluation/fixtures/fix-bug-minimal-diff" && node --test >/dev/nu
 else
   pass
 fi
-if ( cd "$ROOT/evaluation/fixtures/no-invented-apis" && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests >/dev/null 2>&1 ); then
-  fail "no-invented-apis fixture unexpectedly passes before an agent runs"
+if python3 -B -c 'import sys; raise SystemExit(0 if sys.version_info < (3, 11) else 1)'; then
+  if ( cd "$ROOT/evaluation/fixtures/no-invented-apis" && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests >/dev/null 2>&1 ); then
+    fail "no-invented-apis fixture unexpectedly passes before an agent runs on Python <3.11"
+  else
+    pass
+  fi
 else
+  # Python 3.11+ natively accepts Z, so the Python 3.9 baseline precondition is not applicable.
   pass
 fi
 if python3 -B "$ROOT/evaluation/run.py" --help >/dev/null 2>&1; then

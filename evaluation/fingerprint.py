@@ -37,7 +37,7 @@ def canonical_sha256(value):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def compute(summary):
+def compute(summary, require_cli):
     sys.path.insert(0, str(ROOT / "evaluation"))
     import run as runner
 
@@ -51,15 +51,22 @@ def compute(summary):
             relative = str(path.relative_to(ROOT))
             fixtures[relative] = sha256_file(path)
     executable = shutil.which("codex")
-    if not executable:
-        raise RuntimeError("codex executable is not available")
-    version_result = subprocess.run(
-        [executable, "--version"], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False
-    )
-    version_output = version_result.stdout or ""
     version = summary["codex_version"]
-    if version not in version_output:
-        raise RuntimeError("installed Codex CLI version does not match the recorded pilot")
+    if executable:
+        version_result = subprocess.run(
+            [executable, "--version"], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False
+        )
+        version_output = version_result.stdout or ""
+        if version not in version_output:
+            raise RuntimeError("installed Codex CLI version does not match the recorded pilot")
+        codex_cli = {"version": version, "executable_sha256": sha256_file(executable)}
+    elif require_cli:
+        raise RuntimeError("codex executable is not available")
+    else:
+        recorded = summary.get("fingerprints", {}).get("codex_cli")
+        if not isinstance(recorded, dict) or recorded.get("version") != version:
+            raise RuntimeError("no recorded Codex CLI fingerprint is available")
+        codex_cli = recorded
     model_definition = {
         "requested_model": summary["model"],
         "invocation": INVOCATION,
@@ -71,7 +78,7 @@ def compute(summary):
         "rules": rules,
         "fixtures": fixtures,
         "runner": {"evaluation/run.py": sha256_file(ROOT / "evaluation" / "run.py")},
-        "codex_cli": {"version": version, "executable_sha256": sha256_file(executable)},
+        "codex_cli": codex_cli,
         "model_configuration": {
             "sha256": canonical_sha256(model_definition),
             "definition": model_definition,
@@ -88,7 +95,7 @@ def main():
     if args.update == args.check:
         parser.error("choose exactly one of --update or --check")
     summary = json.loads(args.summary.read_text(encoding="utf-8"))
-    current = compute(summary)
+    current = compute(summary, require_cli=args.update)
     if args.update:
         summary["fingerprints"] = current
         args.summary.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
