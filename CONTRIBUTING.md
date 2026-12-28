@@ -105,4 +105,10 @@ These counts describe that tokenizer at that version. They are not exact limits 
 - [ ] If prompts, base, stacks, or Cursor metadata changed, `evaluation/context-metrics.json` was regenerated and `measure-tokens.py --check` passes.
 - [ ] Any new evaluation results include all planned arms and trials, raw outputs with local paths sanitized, and an honest discussion of negative or mixed findings.
 
+## Pull requests and protected main
+
+Changes land through pull requests. Use a conventional title such as `fix(cursor): stop broad rule attachment` or `docs: clarify token budgets`; the PR title workflow validates the prefix. Required checks are the rule gate, CodeQL analysis, dependency review, and PR title validation. Maintainers can run `./scripts/configure-github.sh --dry-run` to inspect repository automation settings and `--apply` with an authenticated `gh` admin session to enable PR-only protection, linear history, auto-merge, branch cleanup, vulnerability alerts, and automated security fixes.
+
+Direct pushes, force pushes, and deletion of `main` are blocked once protection is applied. Dependabot opens grouped weekly pull requests for GitHub Actions and tokenizer dependencies.
+
 By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE).
