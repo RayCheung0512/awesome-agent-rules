@@ -1,0 +1,1 @@
+Fixed `addPair()` in [pairCounter.js](<fixture>/src/pairCounter.js:6) to increment the counter by two and removed the redundant assignment. Both tests pass with `node --test`.

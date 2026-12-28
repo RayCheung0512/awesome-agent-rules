@@ -1,0 +1,7 @@
+test_keeps_explicit_offset_behavior (test_timekit.TimekitTests) ... ok
+test_parses_z_suffix_as_utc (test_timekit.TimekitTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

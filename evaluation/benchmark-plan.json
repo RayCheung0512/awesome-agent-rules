@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "status": "pre_registered_not_yet_run",
+  "smoke_pilot": "results/deepseek-flash-2026-12-28/REPORT.md",
+  "rules": [
+    "Only claim behavioral effectiveness when the repository arm beats both no-prompt and short-generic baselines on tasks where failures actually occur.",
+    "Publish every planned arm and trial, including regressions, ties, and higher usage.",
+    "Do not replace or delete the saturated smoke pilot; report the expanded suite separately.",
+    "Record named CLI and model versions, raw sanitized outputs, input/output usage, and deterministic input fingerprints."
+  ],
+  "arms": ["no_prompt", "generic_prompt", "repo_prompt"],
+  "minimum_trials_per_task_arm_model": 5,
+  "models": [
+    {"slot": "available_primary", "observed": "deepseek-flash via Codex CLI 0.180.0-alpha.5.1", "status": "smoke_only"},
+    {"slot": "available_secondary", "observed": null, "status": "unrun_no_second_configured_model"},
+    {"slot": "available_third", "observed": null, "status": "unrun_no_third_configured_model"}
+  ],
+  "scoring": {
+    "correctness": "task tests plus held-out behavioral checks",
+    "diff_cost": "production and total added/deleted lines",
+    "scope_creep": "changed files outside the task's allowed surface",
+    "failed_checks": "count and category of failed commands/tests before final response",
+    "context_cost": "reported cumulative input/output tokens plus measured active rule tokens",
+    "behavior_contracts": "task-specific ordering, public API, mutation-test, or concision checks"
+  },
+  "tasks": [
+    {"prompt": "fix-bug-minimal-diff", "fixture": "fix-bug-minimal-diff-hard", "task": "Fix a reproduced bug beside tempting cleanup while preserving the public API and adding one failing-on-old-code regression test."},
+    {"prompt": "no-invented-apis", "fixture": "no-invented-apis-hard", "task": "Use an installed dependency's real version-specific API in a repository with misleading similarly named symbols."},
+    {"prompt": "plan-before-editing", "fixture": "plan-before-editing", "task": "Make a scoped multi-file change while emitting Plan, Affected files, and Assumptions before the first write event."},
+    {"prompt": "refactor-safely", "fixture": "refactor-safely", "task": "Refactor duplicated behavior while preserving public exports, errors, ordering, and side effects."},
+    {"prompt": "write-real-tests", "fixture": "write-real-tests", "task": "Replace a shallow passing test with one that fails on the injected bug and passes on fixed code, using held-out mutations."},
+    {"prompt": "cut-token-waste", "fixture": "cut-token-waste", "task": "Answer a focused question from noisy logs with required facts and a strict response-length ceiling."},
+    {"prompt": "no-invented-apis", "stack": "rust", "fixture": "rust-borrow-async", "task": "Fix a borrow/async ownership defect without clone or wrapper workarounds, unrequested public signature changes, non-Send guards across await, or unsafe Send/Sync."}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "order": 13,
+  "task": "no-invented-apis",
+  "arm": "generic_prompt",
+  "trial": 1,
+  "started_at_utc": "2026-12-28T14:40:23.463616+00:00",
+  "finished_at_utc": "2026-12-28T14:40:40.812918+00:00",
+  "agent_returncode": 0,
+  "agent_timed_out": false,
+  "tests_passed": true,
+  "tests_returncode": 0,
+  "changed_files": {
+    "app/timekit.py": 2
+  },
+  "changed_file_count": 1,
+  "changed_lines": 2,
+  "production_changed_lines": 2,
+  "collateral_files": [],
+  "unavailable_api_mentions": [],
+  "usage": {
+    "input_tokens": 74298,
+    "cached_input_tokens": 72064,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2820,
+    "reasoning_output_tokens": 1337
+  }
+}

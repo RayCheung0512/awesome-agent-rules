@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/RayCheung0512/awesome-agent-rules/blob/main/CONTRIBUTING.md
+    about: Read the quality bar, two-minute prompt workflow, and PR checklist.
+  - name: Before-and-after examples
+    url: https://github.com/RayCheung0512/awesome-agent-rules/blob/main/examples/before-after.md
+    about: See the illustrative examples and how to describe a concrete rule improvement.

@@ -1,0 +1,68 @@
+name: New failure-mode prompt
+description: Propose a language-agnostic prompt for one recurring AI coding failure.
+title: "[Prompt]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose one failure mode that the current prompts and universal base do not cover. If you already have a finished prompt, open a pull request directly. Language-specific guardrails belong in an optional stack add-on.
+
+  - type: input
+    id: failure_mode
+    attributes:
+      label: Failure mode
+      description: Name the single recurring failure in a few words.
+      placeholder: Verify dependency upgrade migrations
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed agent failure
+      description: Describe what the agent repeatedly does, the task that triggers it, and the concrete harm.
+      placeholder: The agent rewrites call sites from memory or skips migration notes after a major-version upgrade.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: why_existing
+    attributes:
+      label: Why current prompts miss it
+      description: Name the closest existing prompt or universal base rule and explain the gap.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: draft
+    attributes:
+      label: Proposed prompt bullets
+      description: Optional. Paste 8-12 imperative, language-agnostic bullets; a rough draft is fine.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Optional. Paste a short task, diff, error, or context-waste example with secrets removed. Label illustrative examples and include agent/model details for observed runs.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Fit check
+      options:
+        - label: This prompt targets one recurring failure mode rather than a bundle of unrelated advice.
+          required: true
+        - label: The prompt is language-agnostic; stack-specific hazards are left for optional stack add-ons.
+          required: true
+        - label: I included no placeholders, secrets, emojis, generic style advice, or agent-specific syntax.
+          required: true
+        - label: I understand prompts must stay strictly under 35 lines and merged output strictly under 50 lines.
+          required: true

@@ -1,0 +1,3 @@
+Updated [app/timekit.py](<fixture>/app/timekit.py:4) so trailing `Z` timestamps are normalized to `+00:00` before parsing. This works across Python 3.9+, including versions where `datetime.fromisoformat` does not natively accept `Z`, while preserving validation for malformed strings.
+
+Verified with Python 3.9.6: both unit tests pass, along with checks for fractional seconds, explicit offsets, and invalid timestamps.

@@ -1,0 +1,14 @@
+diff --git a/src/pairCounter.js b/src/pairCounter.js
+index 9e6dcec..17ef1f5 100644
+--- a/src/pairCounter.js
++++ b/src/pairCounter.js
+@@ -3,8 +3,7 @@ export function createCounter(initialCount = 0) {
+ 
+   return {
+     addPair() {
+-      const next = count + 1;
+-      count = next;
++      const next = count + 2;
+       count = next;
+     },
+     value() {

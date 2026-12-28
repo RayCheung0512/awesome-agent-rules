@@ -1,0 +1,386 @@
+{
+  "active_context": {
+    "always_on_cursor_tokens": 210,
+    "max_scoped_stack": {
+      "name": "rust",
+      "tokens": 315
+    },
+    "max_scoped_task": {
+      "name": "no-invented-apis",
+      "tokens": 523
+    },
+    "model": "Cursor rules with automatic attachment (o200k_base proxy)",
+    "worst_case_active_tokens": 1048,
+    "worst_case_scoped_tokens": 838
+  },
+  "budgets": {
+    "always_on_tokens": 220,
+    "scoped_stack_tokens": 320,
+    "scoped_task_tokens": 525,
+    "worst_case_active_tokens": 1050,
+    "worst_case_scoped_tokens": 850
+  },
+  "encoding": "o200k_base",
+  "generated": {
+    "cursor_base": {
+      "lines": 19,
+      "tokens": 210,
+      "words": 159
+    },
+    "cursor_stack_rules": {
+      "items": {
+        "cpp": {
+          "lines": 17,
+          "tokens": 269,
+          "words": 173
+        },
+        "python": {
+          "lines": 17,
+          "tokens": 237,
+          "words": 160
+        },
+        "rust": {
+          "lines": 17,
+          "tokens": 315,
+          "words": 193
+        },
+        "swiftui": {
+          "lines": 17,
+          "tokens": 252,
+          "words": 166
+        },
+        "typescript-react": {
+          "lines": 17,
+          "tokens": 237,
+          "words": 154
+        }
+      },
+      "summary": {
+        "cases": 5,
+        "max_lines": 17,
+        "max_tokens": 315,
+        "max_words": 193,
+        "min_lines": 17,
+        "min_tokens": 237,
+        "min_words": 154
+      }
+    },
+    "cursor_task_rules": {
+      "items": {
+        "cut-token-waste": {
+          "lines": 23,
+          "tokens": 304,
+          "words": 232
+        },
+        "fix-bug-minimal-diff": {
+          "lines": 24,
+          "tokens": 461,
+          "words": 238
+        },
+        "no-invented-apis": {
+          "lines": 24,
+          "tokens": 523,
+          "words": 268
+        },
+        "plan-before-editing": {
+          "lines": 23,
+          "tokens": 360,
+          "words": 250
+        },
+        "refactor-safely": {
+          "lines": 24,
+          "tokens": 473,
+          "words": 248
+        },
+        "write-real-tests": {
+          "lines": 24,
+          "tokens": 368,
+          "words": 250
+        }
+      },
+      "summary": {
+        "cases": 6,
+        "max_lines": 24,
+        "max_tokens": 523,
+        "max_words": 268,
+        "min_lines": 23,
+        "min_tokens": 304,
+        "min_words": 232
+      }
+    },
+    "markdown_base_plus_prompt": {
+      "items": {
+        "cut-token-waste": {
+          "lines": 32,
+          "tokens": 469,
+          "words": 362
+        },
+        "fix-bug-minimal-diff": {
+          "lines": 32,
+          "tokens": 485,
+          "words": 366
+        },
+        "no-invented-apis": {
+          "lines": 32,
+          "tokens": 524,
+          "words": 397
+        },
+        "plan-before-editing": {
+          "lines": 32,
+          "tokens": 525,
+          "words": 380
+        },
+        "refactor-safely": {
+          "lines": 32,
+          "tokens": 497,
+          "words": 377
+        },
+        "write-real-tests": {
+          "lines": 32,
+          "tokens": 495,
+          "words": 377
+        }
+      },
+      "summary": {
+        "cases": 6,
+        "max_lines": 32,
+        "max_tokens": 525,
+        "max_words": 397,
+        "min_lines": 32,
+        "min_tokens": 469,
+        "min_words": 362
+      }
+    },
+    "markdown_base_plus_prompt_plus_stack": {
+      "items": {
+        "cut-token-waste + cpp": {
+          "lines": 44,
+          "tokens": 676,
+          "words": 521
+        },
+        "cut-token-waste + python": {
+          "lines": 44,
+          "tokens": 665,
+          "words": 509
+        },
+        "cut-token-waste + rust": {
+          "lines": 44,
+          "tokens": 750,
+          "words": 541
+        },
+        "cut-token-waste + swiftui": {
+          "lines": 44,
+          "tokens": 685,
+          "words": 515
+        },
+        "cut-token-waste + typescript-react": {
+          "lines": 44,
+          "tokens": 667,
+          "words": 504
+        },
+        "fix-bug-minimal-diff + cpp": {
+          "lines": 44,
+          "tokens": 692,
+          "words": 525
+        },
+        "fix-bug-minimal-diff + python": {
+          "lines": 44,
+          "tokens": 681,
+          "words": 513
+        },
+        "fix-bug-minimal-diff + rust": {
+          "lines": 44,
+          "tokens": 766,
+          "words": 545
+        },
+        "fix-bug-minimal-diff + swiftui": {
+          "lines": 44,
+          "tokens": 701,
+          "words": 519
+        },
+        "fix-bug-minimal-diff + typescript-react": {
+          "lines": 44,
+          "tokens": 683,
+          "words": 508
+        },
+        "no-invented-apis + cpp": {
+          "lines": 44,
+          "tokens": 731,
+          "words": 556
+        },
+        "no-invented-apis + python": {
+          "lines": 44,
+          "tokens": 720,
+          "words": 544
+        },
+        "no-invented-apis + rust": {
+          "lines": 44,
+          "tokens": 805,
+          "words": 576
+        },
+        "no-invented-apis + swiftui": {
+          "lines": 44,
+          "tokens": 740,
+          "words": 550
+        },
+        "no-invented-apis + typescript-react": {
+          "lines": 44,
+          "tokens": 722,
+          "words": 539
+        },
+        "plan-before-editing + cpp": {
+          "lines": 44,
+          "tokens": 732,
+          "words": 539
+        },
+        "plan-before-editing + python": {
+          "lines": 44,
+          "tokens": 721,
+          "words": 527
+        },
+        "plan-before-editing + rust": {
+          "lines": 44,
+          "tokens": 806,
+          "words": 559
+        },
+        "plan-before-editing + swiftui": {
+          "lines": 44,
+          "tokens": 741,
+          "words": 533
+        },
+        "plan-before-editing + typescript-react": {
+          "lines": 44,
+          "tokens": 723,
+          "words": 522
+        },
+        "refactor-safely + cpp": {
+          "lines": 44,
+          "tokens": 704,
+          "words": 536
+        },
+        "refactor-safely + python": {
+          "lines": 44,
+          "tokens": 693,
+          "words": 524
+        },
+        "refactor-safely + rust": {
+          "lines": 44,
+          "tokens": 778,
+          "words": 556
+        },
+        "refactor-safely + swiftui": {
+          "lines": 44,
+          "tokens": 713,
+          "words": 530
+        },
+        "refactor-safely + typescript-react": {
+          "lines": 44,
+          "tokens": 695,
+          "words": 519
+        },
+        "write-real-tests + cpp": {
+          "lines": 44,
+          "tokens": 702,
+          "words": 536
+        },
+        "write-real-tests + python": {
+          "lines": 44,
+          "tokens": 691,
+          "words": 524
+        },
+        "write-real-tests + rust": {
+          "lines": 44,
+          "tokens": 776,
+          "words": 556
+        },
+        "write-real-tests + swiftui": {
+          "lines": 44,
+          "tokens": 711,
+          "words": 530
+        },
+        "write-real-tests + typescript-react": {
+          "lines": 44,
+          "tokens": 693,
+          "words": 519
+        }
+      },
+      "summary": {
+        "cases": 30,
+        "max_lines": 44,
+        "max_tokens": 806,
+        "max_words": 576,
+        "min_lines": 44,
+        "min_tokens": 665,
+        "min_words": 504
+      }
+    }
+  },
+  "note": "Counts are tokenizer-specific measurements, not exact token limits for every model.",
+  "source": {
+    "base-universal.md": {
+      "lines": 13,
+      "tokens": 184,
+      "words": 143
+    },
+    "prompts": {
+      "cut-token-waste": {
+        "lines": 18,
+        "tokens": 285,
+        "words": 219
+      },
+      "fix-bug-minimal-diff": {
+        "lines": 18,
+        "tokens": 301,
+        "words": 223
+      },
+      "no-invented-apis": {
+        "lines": 18,
+        "tokens": 340,
+        "words": 254
+      },
+      "plan-before-editing": {
+        "lines": 18,
+        "tokens": 341,
+        "words": 237
+      },
+      "refactor-safely": {
+        "lines": 18,
+        "tokens": 313,
+        "words": 234
+      },
+      "write-real-tests": {
+        "lines": 18,
+        "tokens": 311,
+        "words": 234
+      }
+    },
+    "stacks": {
+      "cpp": {
+        "lines": 11,
+        "tokens": 207,
+        "words": 159
+      },
+      "python": {
+        "lines": 11,
+        "tokens": 196,
+        "words": 147
+      },
+      "rust": {
+        "lines": 11,
+        "tokens": 281,
+        "words": 179
+      },
+      "swiftui": {
+        "lines": 11,
+        "tokens": 216,
+        "words": 153
+      },
+      "typescript-react": {
+        "lines": 11,
+        "tokens": 198,
+        "words": 142
+      }
+    }
+  },
+  "tiktoken_version": "0.9.0"
+}

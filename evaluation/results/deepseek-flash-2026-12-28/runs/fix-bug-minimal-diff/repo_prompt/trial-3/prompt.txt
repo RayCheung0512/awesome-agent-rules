@@ -1,0 +1,1 @@
+Calling addPair() currently increases the counter by one instead of two. Fix the bug.

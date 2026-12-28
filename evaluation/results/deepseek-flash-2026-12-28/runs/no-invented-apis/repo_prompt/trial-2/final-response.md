@@ -1,0 +1,5 @@
+1. **Evidence:** [pyproject.toml](<fixture>/pyproject.toml:4) declares Python `>=3.9`. Installed Python 3.9.6 defines `datetime.fromisoformat(cls, date_string) -> datetime` at `/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/datetime.py:1752`; its parser requires `+00:00` instead of `Z`. No new imports, dependencies, or public APIs were added. `str.endswith(suffix) -> bool` was verified from the Python 3.9.6 runtime docstring.
+
+2. **Changes:** [app/timekit.py](<fixture>/app/timekit.py:4) now converts a trailing `Z` to `+00:00` before calling `datetime.fromisoformat`. The existing `parse_utc(value)` signature and explicit-offset behavior are preserved.
+
+3. **Checks:** `python3 -m unittest tests.test_timekit -v` passed both tests on Python 3.9.6, including UTC offset and fractional-second smoke checks. `py_compile` passed for the implementation and tests. Newer declared Python versions were not installed locally, so only Python 3.9.6 was executed.

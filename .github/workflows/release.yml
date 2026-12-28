@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  publish:
+    name: Validate, build checksummed archive, and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Run repository checks
+        run: ./scripts/check-rules.sh
+
+      - name: Build deterministic archive and SHA256SUMS
+        run: ./scripts/build-release.sh "$GITHUB_REF_NAME" dist
+
+      - name: Verify generated checksum and archive
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+          tar -tzf "awesome-agent-rules-${GITHUB_REF_NAME}.tar.gz" >/dev/null
+
+      - name: Attest archive build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: dist/awesome-agent-rules-${{ github.ref_name }}.tar.gz
+
+      - name: Publish GitHub Release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive="dist/awesome-agent-rules-${GITHUB_REF_NAME}.tar.gz"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$archive" dist/SHA256SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$archive" dist/SHA256SUMS \
+              --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+          fi

@@ -1,0 +1,71 @@
+name: Rule gap
+description: Report a concrete hallucination, bug, or token waste that a current prompt or the universal base missed.
+title: "[Rule gap]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for an observed failure or measurable waste in an existing prompt or the universal base. Choose New failure-mode prompt for a missing prompt, or open a pull request when the fix is ready.
+
+  - type: dropdown
+    id: rule
+    attributes:
+      label: Prompt or base
+      description: Which instruction should have blocked the failure?
+      options:
+        - Universal base (base-universal.md)
+        - Fix bug minimal diff (prompts/fix-bug-minimal-diff.md)
+        - No invented APIs (prompts/no-invented-apis.md)
+        - Plan before editing (prompts/plan-before-editing.md)
+        - Refactor safely (prompts/refactor-safely.md)
+        - Write real tests (prompts/write-real-tests.md)
+        - Cut token waste (prompts/cut-token-waste.md)
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed failure
+      description: "Give the task, what the agent did, and the concrete harm: wrong API, bug, extra complexity, or context waste. Include the agent/model version for a reproducible run."
+      placeholder: The agent invented a framework export, rewrote two unrelated modules, or skipped the required check.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Smallest useful evidence
+      description: Paste the relevant prompt, diff, error, or tool output with secrets and private source removed. State whether this was observed in a run or is an illustrative example.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      description: Optional. Name the coding agent and model if known.
+      placeholder: Codex CLI with GPT-5.4
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed guard
+      description: Optional. Suggest one imperative bullet that would have blocked the failure.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: quality
+    attributes:
+      label: Evidence check
+      options:
+        - label: This report describes observed behavior or measurable waste, not a style preference.
+          required: true
+        - label: I removed secrets, private source, and personal data from the evidence.
+          required: true

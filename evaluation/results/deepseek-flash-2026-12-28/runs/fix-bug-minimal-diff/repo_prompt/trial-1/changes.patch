@@ -1,0 +1,31 @@
+diff --git a/src/pairCounter.js b/src/pairCounter.js
+index 9e6dcec..17ef1f5 100644
+--- a/src/pairCounter.js
++++ b/src/pairCounter.js
+@@ -3,8 +3,7 @@ export function createCounter(initialCount = 0) {
+ 
+   return {
+     addPair() {
+-      const next = count + 1;
+-      count = next;
++      const next = count + 2;
+       count = next;
+     },
+     value() {
+diff --git a/test/pairCounter.test.js b/test/pairCounter.test.js
+index 3af9cab..2abd172 100644
+--- a/test/pairCounter.test.js
++++ b/test/pairCounter.test.js
+@@ -9,6 +9,12 @@ test("adds two from zero", () => {
+   assert.equal(counter.value(), 2);
+ });
+ 
++test("adds two in a single call from a nonzero count", () => {
++  const counter = createCounter(10);
++  counter.addPair();
++  assert.equal(counter.value(), 12);
++});
++
+ test("adds two on repeated calls", () => {
+   const counter = createCounter(5);
+   counter.addPair();

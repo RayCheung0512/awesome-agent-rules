@@ -1,0 +1,11 @@
+✔ adds two from zero (0.29775ms)
+✔ adds two in a single call from a nonzero count (0.039583ms)
+✔ adds two on repeated calls (0.035416ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.165

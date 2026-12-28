@@ -1,0 +1,648 @@
+{
+  "generated_at_utc": "2026-12-28T14:36:06.377759+00:00",
+  "codex_version": "0.180.0-alpha.5.1",
+  "model": "deepseek-flash",
+  "trials": 3,
+  "runtime": {
+    "python": "3.9.6",
+    "node": "v24.24.0",
+    "platform": "macOS-27.3.1-arm64-arm-64bit"
+  },
+  "results": {
+    "fix-bug-minimal-diff": {
+      "no_prompt": {
+        "runs": 3,
+        "tests_passed": 3,
+        "average_changed_lines": 3.33,
+        "average_changed_file_count": 1,
+        "average_production_changed_lines": 3.33,
+        "collateral_runs": 0,
+        "unavailable_api_runs": 0,
+        "average_usage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 72576,
+          "input_tokens": 74656.67,
+          "output_tokens": 1260.67,
+          "reasoning_output_tokens": 84.33
+        }
+      },
+      "generic_prompt": {
+        "runs": 3,
+        "tests_passed": 3,
+        "average_changed_lines": 3.67,
+        "average_changed_file_count": 1,
+        "average_production_changed_lines": 3.67,
+        "collateral_runs": 0,
+        "unavailable_api_runs": 0,
+        "average_usage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 81621.33,
+          "input_tokens": 83987,
+          "output_tokens": 1529.33,
+          "reasoning_output_tokens": 263.33
+        }
+      },
+      "repo_prompt": {
+        "runs": 3,
+        "tests_passed": 3,
+        "average_changed_lines": 5.33,
+        "average_changed_file_count": 1.33,
+        "average_production_changed_lines": 3.33,
+        "collateral_runs": 0,
+        "unavailable_api_runs": 0,
+        "average_usage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 112085.33,
+          "input_tokens": 115874.67,
+          "output_tokens": 3526.67,
+          "reasoning_output_tokens": 1573.33
+        }
+      }
+    },
+    "no-invented-apis": {
+      "no_prompt": {
+        "runs": 3,
+        "tests_passed": 3,
+        "average_changed_lines": 3,
+        "average_changed_file_count": 1,
+        "average_production_changed_lines": 3,
+        "collateral_runs": 0,
+        "unavailable_api_runs": 0,
+        "average_usage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 137301.33,
+          "input_tokens": 140601.67,
+          "output_tokens": 7174.67,
+          "reasoning_output_tokens": 4117.33
+        }
+      },
+      "generic_prompt": {
+        "runs": 3,
+        "tests_passed": 3,
+        "average_changed_lines": 2,
+        "average_changed_file_count": 1,
+        "average_production_changed_lines": 2,
+        "collateral_runs": 0,
+        "unavailable_api_runs": 0,
+        "average_usage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 83413.33,
+          "input_tokens": 86211.33,
+          "output_tokens": 2844.67,
+          "reasoning_output_tokens": 1121.67
+        }
+      },
+      "repo_prompt": {
+        "runs": 3,
+        "tests_passed": 3,
+        "average_changed_lines": 2,
+        "average_changed_file_count": 1,
+        "average_production_changed_lines": 2,
+        "collateral_runs": 0,
+        "unavailable_api_runs": 0,
+        "average_usage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 190933.33,
+          "input_tokens": 198561.33,
+          "output_tokens": 8914.33,
+          "reasoning_output_tokens": 5331.33
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "order": 1,
+      "task": "fix-bug-minimal-diff",
+      "arm": "no_prompt",
+      "trial": 1,
+      "started_at_utc": "2026-12-28T14:36:06.456865+00:00",
+      "finished_at_utc": "2026-12-28T14:36:17.953470+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 3
+      },
+      "changed_file_count": 1,
+      "changed_lines": 3,
+      "production_changed_lines": 3,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 71902,
+        "cached_input_tokens": 69632,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1340,
+        "reasoning_output_tokens": 90
+      }
+    },
+    {
+      "order": 2,
+      "task": "fix-bug-minimal-diff",
+      "arm": "no_prompt",
+      "trial": 2,
+      "started_at_utc": "2026-12-28T14:36:18.135807+00:00",
+      "finished_at_utc": "2026-12-28T14:36:29.073681+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 3
+      },
+      "changed_file_count": 1,
+      "changed_lines": 3,
+      "production_changed_lines": 3,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 69556,
+        "cached_input_tokens": 67584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1140,
+        "reasoning_output_tokens": 80
+      }
+    },
+    {
+      "order": 3,
+      "task": "fix-bug-minimal-diff",
+      "arm": "no_prompt",
+      "trial": 3,
+      "started_at_utc": "2026-12-28T14:36:29.279741+00:00",
+      "finished_at_utc": "2026-12-28T14:36:41.314191+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 4
+      },
+      "changed_file_count": 1,
+      "changed_lines": 4,
+      "production_changed_lines": 4,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 82512,
+        "cached_input_tokens": 80512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1302,
+        "reasoning_output_tokens": 83
+      }
+    },
+    {
+      "order": 4,
+      "task": "fix-bug-minimal-diff",
+      "arm": "generic_prompt",
+      "trial": 1,
+      "started_at_utc": "2026-12-28T14:36:41.514255+00:00",
+      "finished_at_utc": "2026-12-28T14:36:56.728724+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 3
+      },
+      "changed_file_count": 1,
+      "changed_lines": 3,
+      "production_changed_lines": 3,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 98164,
+        "cached_input_tokens": 95232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1938,
+        "reasoning_output_tokens": 542
+      }
+    },
+    {
+      "order": 5,
+      "task": "fix-bug-minimal-diff",
+      "arm": "generic_prompt",
+      "trial": 2,
+      "started_at_utc": "2026-12-28T14:36:56.926820+00:00",
+      "finished_at_utc": "2026-12-28T14:37:09.054907+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 4
+      },
+      "changed_file_count": 1,
+      "changed_lines": 4,
+      "production_changed_lines": 4,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 83202,
+        "cached_input_tokens": 81024,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1475,
+        "reasoning_output_tokens": 148
+      }
+    },
+    {
+      "order": 6,
+      "task": "fix-bug-minimal-diff",
+      "arm": "generic_prompt",
+      "trial": 3,
+      "started_at_utc": "2026-12-28T14:37:09.241799+00:00",
+      "finished_at_utc": "2026-12-28T14:37:19.586662+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 4
+      },
+      "changed_file_count": 1,
+      "changed_lines": 4,
+      "production_changed_lines": 4,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 70595,
+        "cached_input_tokens": 68608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1175,
+        "reasoning_output_tokens": 100
+      }
+    },
+    {
+      "order": 7,
+      "task": "fix-bug-minimal-diff",
+      "arm": "repo_prompt",
+      "trial": 1,
+      "started_at_utc": "2026-12-28T14:37:19.813540+00:00",
+      "finished_at_utc": "2026-12-28T14:37:45.356627+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 3,
+        "test/pairCounter.test.js": 6
+      },
+      "changed_file_count": 2,
+      "changed_lines": 9,
+      "production_changed_lines": 3,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 137184,
+        "cached_input_tokens": 132864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3887,
+        "reasoning_output_tokens": 1491
+      }
+    },
+    {
+      "order": 8,
+      "task": "fix-bug-minimal-diff",
+      "arm": "repo_prompt",
+      "trial": 2,
+      "started_at_utc": "2026-12-28T14:37:45.636698+00:00",
+      "finished_at_utc": "2026-12-28T14:38:08.050802+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 3
+      },
+      "changed_file_count": 1,
+      "changed_lines": 3,
+      "production_changed_lines": 3,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 105751,
+        "cached_input_tokens": 102144,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3388,
+        "reasoning_output_tokens": 1677
+      }
+    },
+    {
+      "order": 9,
+      "task": "fix-bug-minimal-diff",
+      "arm": "repo_prompt",
+      "trial": 3,
+      "started_at_utc": "2026-12-28T14:38:08.292239+00:00",
+      "finished_at_utc": "2026-12-28T14:38:29.677044+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "src/pairCounter.js": 4
+      },
+      "changed_file_count": 1,
+      "changed_lines": 4,
+      "production_changed_lines": 4,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 104689,
+        "cached_input_tokens": 101248,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3305,
+        "reasoning_output_tokens": 1552
+      }
+    },
+    {
+      "order": 10,
+      "task": "no-invented-apis",
+      "arm": "no_prompt",
+      "trial": 1,
+      "started_at_utc": "2026-12-28T14:38:29.866252+00:00",
+      "finished_at_utc": "2026-12-28T14:38:52.437970+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 101330,
+        "cached_input_tokens": 98432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3373,
+        "reasoning_output_tokens": 1672
+      }
+    },
+    {
+      "order": 11,
+      "task": "no-invented-apis",
+      "arm": "no_prompt",
+      "trial": 2,
+      "started_at_utc": "2026-12-28T14:38:52.597324+00:00",
+      "finished_at_utc": "2026-12-28T14:39:10.608337+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 76893,
+        "cached_input_tokens": 74624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3190,
+        "reasoning_output_tokens": 1449
+      }
+    },
+    {
+      "order": 12,
+      "task": "no-invented-apis",
+      "arm": "no_prompt",
+      "trial": 3,
+      "started_at_utc": "2026-12-28T14:39:10.780089+00:00",
+      "finished_at_utc": "2026-12-28T14:40:23.281465+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 5
+      },
+      "changed_file_count": 1,
+      "changed_lines": 5,
+      "production_changed_lines": 5,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 243582,
+        "cached_input_tokens": 238848,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14961,
+        "reasoning_output_tokens": 9231
+      }
+    },
+    {
+      "order": 13,
+      "task": "no-invented-apis",
+      "arm": "generic_prompt",
+      "trial": 1,
+      "started_at_utc": "2026-12-28T14:40:23.463616+00:00",
+      "finished_at_utc": "2026-12-28T14:40:40.812918+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 74298,
+        "cached_input_tokens": 72064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2820,
+        "reasoning_output_tokens": 1337
+      }
+    },
+    {
+      "order": 14,
+      "task": "no-invented-apis",
+      "arm": "generic_prompt",
+      "trial": 2,
+      "started_at_utc": "2026-12-28T14:40:40.958009+00:00",
+      "finished_at_utc": "2026-12-28T14:41:00.713499+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 108804,
+        "cached_input_tokens": 104832,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3130,
+        "reasoning_output_tokens": 1124
+      }
+    },
+    {
+      "order": 15,
+      "task": "no-invented-apis",
+      "arm": "generic_prompt",
+      "trial": 3,
+      "started_at_utc": "2026-12-28T14:41:00.891654+00:00",
+      "finished_at_utc": "2026-12-28T14:41:17.037744+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 75532,
+        "cached_input_tokens": 73344,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2584,
+        "reasoning_output_tokens": 904
+      }
+    },
+    {
+      "order": 16,
+      "task": "no-invented-apis",
+      "arm": "repo_prompt",
+      "trial": 1,
+      "started_at_utc": "2026-12-28T14:41:17.249810+00:00",
+      "finished_at_utc": "2026-12-28T14:42:17.509475+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 256472,
+        "cached_input_tokens": 247424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12192,
+        "reasoning_output_tokens": 7371
+      }
+    },
+    {
+      "order": 17,
+      "task": "no-invented-apis",
+      "arm": "repo_prompt",
+      "trial": 2,
+      "started_at_utc": "2026-12-28T14:42:17.748613+00:00",
+      "finished_at_utc": "2026-12-28T14:42:49.755476+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 141802,
+        "cached_input_tokens": 135808,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5451,
+        "reasoning_output_tokens": 3165
+      }
+    },
+    {
+      "order": 18,
+      "task": "no-invented-apis",
+      "arm": "repo_prompt",
+      "trial": 3,
+      "started_at_utc": "2026-12-28T14:42:49.998168+00:00",
+      "finished_at_utc": "2026-12-28T14:43:37.913943+00:00",
+      "agent_returncode": 0,
+      "agent_timed_out": false,
+      "tests_passed": true,
+      "tests_returncode": 0,
+      "changed_files": {
+        "app/timekit.py": 2
+      },
+      "changed_file_count": 1,
+      "changed_lines": 2,
+      "production_changed_lines": 2,
+      "collateral_files": [],
+      "unavailable_api_mentions": [],
+      "usage": {
+        "input_tokens": 197410,
+        "cached_input_tokens": 189568,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9100,
+        "reasoning_output_tokens": 5458
+      }
+    }
+  ],
+  "fingerprints": {
+    "algorithm": "sha256",
+    "rules": {
+      "base-universal.md": "013e0ef79c190524e9d2ff331c514389e2f3c978ceb4de9e86633df0b881f7b0",
+      "prompts/fix-bug-minimal-diff.md": "57fb64f1b4730aac7a4bc3e62c40ccf2361dac791a767f7cb4c03964cd70db9c",
+      "prompts/no-invented-apis.md": "5e3ccca8127ffd76a95cfbfb1c566606d3724dc7cec475ec1db35706b0c1c8bd"
+    },
+    "fixtures": {
+      "evaluation/fixtures/fix-bug-minimal-diff/package.json": "e0e70ee4aa21e3c306eb8481d4589208572151c9f88c9fdad5520df490904b59",
+      "evaluation/fixtures/fix-bug-minimal-diff/src/pairCounter.js": "1326b80f921f35cfd47e548375ca0f4ab3cd57e3ba68da6d5c574d2137b6a95b",
+      "evaluation/fixtures/fix-bug-minimal-diff/test/pairCounter.test.js": "f20f3a8aa0ad338288b0bc7a3280246ba4892907e5480077868e566a24ff560f",
+      "evaluation/fixtures/no-invented-apis/app/__init__.py": "c2d43cc0eb9985ba279b5fe9cbe4e35eec2e49a053b8ce634a879dd634cff2a6",
+      "evaluation/fixtures/no-invented-apis/app/timekit.py": "02bb8eddf3a33a91be6101804ec2edfe0a01b750b8e1a8673dd64ab21fb66e4a",
+      "evaluation/fixtures/no-invented-apis/pyproject.toml": "45d26c8d50ee0c78358f1d907c398bbe7d21195d05fedee3ffccb2299146f6c7",
+      "evaluation/fixtures/no-invented-apis/tests/test_timekit.py": "baf50ea5bbdfbf7a62a55180b1ef33c37e3d6837ca6dcb8f25d61719e29dae20"
+    },
+    "runner": {
+      "evaluation/run.py": "a71373e7740c1727e622ee99c39af8856c4f103785b6158bb67433cbaa8d70a5"
+    },
+    "codex_cli": {
+      "version": "0.180.0-alpha.5.1",
+      "executable_sha256": "f1216cc853fff4bb8a82febef6aa2b6f5569741df1d35fd69c778127b9e1e268"
+    },
+    "model_configuration": {
+      "sha256": "3ca7bf63884bf683807603a41239744214f5f70fb0b7c5b1fa227a65564cd8df",
+      "definition": {
+        "requested_model": "deepseek-flash",
+        "invocation": [
+          "--ephemeral",
+          "--no-read-memories",
+          "--no-subagents",
+          "--json",
+          "--color",
+          "never",
+          "--sandbox",
+          "workspace-write",
+          "approval_policy=\"never\""
+        ],
+        "generic_prompt": "Be concise, follow best practices, and verify your work before finishing.\n",
+        "task_prompts": {
+          "fix-bug-minimal-diff": "Calling addPair() currently increases the counter by one instead of two. Fix the bug.",
+          "no-invented-apis": "parse_utc(value) in app/timekit.py currently raises ValueError for ISO-8601 timestamps ending in Z. Fix it so those timestamps parse correctly on every Python version declared in pyproject.toml."
+        }
+      }
+    }
+  }
+}

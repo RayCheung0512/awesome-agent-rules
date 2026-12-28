@@ -1,0 +1,1 @@
+parse_utc(value) in app/timekit.py currently raises ValueError for ISO-8601 timestamps ending in Z. Fix it so those timestamps parse correctly on every Python version declared in pyproject.toml.
